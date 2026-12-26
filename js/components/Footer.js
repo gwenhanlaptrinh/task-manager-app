@@ -3,7 +3,6 @@ import { connect } from '../store/index.js';
 
 function Footer({ tasks, filter }) {
   const activeCount = tasks.filter((task) => !task.done).length;
-  console.log(activeCount);
 
   return html`
     <footer class="task-footer">

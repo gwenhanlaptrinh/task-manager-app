@@ -28,7 +28,7 @@ function App({ quote }) {
               <option value="Study">Study</option>
             </select>
           </div>
-          <button class="task-form-button">
+          <button class="task-form-button" onclick="handleAddTask()">
             <i class="fa-solid fa-plus"></i> Add Task
           </button>
         </div>
@@ -59,5 +59,22 @@ function App({ quote }) {
     </div>
   `;
 }
+
+// Hàm này chuyên lo việc: móc dữ liệu từ form -> bắn lên store
+window.handleAddTask = function () {
+  const titleEl = document.querySelector('.title-input');
+  const descEl = document.querySelector('.desc-input');
+  const categoryEl = document.querySelector('.task-category-select');
+
+  const title = titleEl.value.trim();
+  const desc = descEl.value.trim();
+  const category = categoryEl.value;
+
+  if (!title) return; // rỗng thì bỏ qua
+
+  // Gửi dữ liệu sang reducer
+  window.dispatch('ADD_TASK', { title, desc, category });
+};
+
 
 export default connect((state) => ({ quote: state.quote }))(App);
