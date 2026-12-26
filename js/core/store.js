@@ -1,6 +1,6 @@
     export default function creatStore (reducer) {
         //tao state de luu tru du lieu bang ham reducer
-        const state = reducer();
+        let state = reducer();
         const roots = new Map;
         //ham render du lieu
         function render(){
